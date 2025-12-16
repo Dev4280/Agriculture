@@ -1,0 +1,100 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar-brand {
+    letter-spacing: 0.03em;
+}
+
+.card {
+    border-radius: 0.6rem;
+}
+
+.btn-lg {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+/* -------- Login page styling -------- */
+
+/* Wrapper with plant background */
+.login-hero {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(120deg, rgba(0, 80, 40, 0.55), rgba(0, 140, 90, 0.4)),
+        url("{{ url_for('static', filename='img/plant-bg.jpg') }}");
+    /* NOTE: inline url_for won't work in CSS file; see note below */
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+/* Because url_for cannot be used in a static CSS file,
+   set the background image path directly like this instead: */
+.login-hero {
+    background-image:
+        linear-gradient(120deg, rgba(0, 80, 40, 0.55), rgba(0, 140, 90, 0.4)),
+        url("/static/img/plant-bg.jpg");
+}
+
+/* Dark glass overlay area on the left */
+.login-hero-overlay {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 60, 30, 0.9),
+        rgba(0, 120, 70, 0.8)
+    );
+}
+
+/* Right side spacing */
+.login-card-wrapper {
+    background: rgba(255, 255, 255, 0.92);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Glassmorphism card */
+.login-card {
+    border-radius: 0.9rem;
+}
+
+/* Little plant icon circle */
+.login-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(25, 135, 84, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    margin: 0 auto;
+}
+
+/* Tagline width on large screens */
+.login-tagline {
+    max-width: 420px;
+}
+
+/* Make sure inner text contrasts well on background */
+.login-hero h2,
+.login-hero p,
+.login-hero ul {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* On small screens show only the login card with simpler background */
+@media (max-width: 991.98px) {
+    .login-hero {
+        background-image:
+            linear-gradient(120deg, rgba(0, 80, 40, 0.7), rgba(0, 140, 90, 0.55)),
+            url("/static/img/plant-bg.jpg");
+    }
+    .login-card-wrapper {
+        background: transparent;
+    }
+}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result · PlantCare AI{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <!-- Left: Original image -->
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <img src="{{ image_url }}" class="card-img-top" alt="Uploaded leaf image">
+            <div class="card-body">
+                <h5 class="card-title mb-0">Uploaded Image</h5>
+                <p class="text-muted small mb-0">Original leaf sample</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Grad-CAM heatmap -->
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <img src="{{ cam_url }}" class="card-img-top" alt="Grad-CAM heatmap">
+            <div class="card-body">
+                <h5 class="card-title mb-0">Model Focus (Grad‑CAM)</h5>
+                <p class="text-muted small mb-0">
+                    Highlighted regions show where the model focused most to make this prediction.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prediction and confidence -->
+<div class="row mb-3">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Predicted Condition</h4>
+                <p class="lead mb-1">
+                    {{ pred_name }}
+                </p>
+                <p class="text-muted">
+                    Confidence:
+                    <strong>{{ (pred_prob * 100) | round(2) }}%</strong>
+                </p>
+                <div class="progress mb-2" style="height: 18px;">
+                    <div class="progress-bar bg-success" role="progressbar"
+                         style="width: {{ (pred_prob * 100) | round(2) }}%;"
+                         aria-valuenow="{{ (pred_prob * 100) | round(2) }}"
+                         aria-valuemin="0" aria-valuemax="100">
+                        {{ (pred_prob * 100) | round(1) }}%
+                    </div>
+                </div>
+                <p class="small text-muted mb-0">
+                    This is the model's top prediction based on the uploaded image.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Precautions / Next Steps -->
+<div class="row mb-3">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Next Steps &amp; Precautions</h4>
+                <p class="text-muted">
+                    {{ description }}
+                </p>
+                <ul class="mb-0">
+                    {% for item in advice_list %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                <p class="small text-muted mt-2">
+                    These recommendations are general guidelines. For precise
+                    diagnosis and treatment, please consult your local agriculture
+                    extension officer or plant pathology expert.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-success">
+            Analyze Another Image
+        </a>
+    </div>
+</div>
+{% endblock %}

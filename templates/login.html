@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Login · PlantCare AI{% endblock %}
+
+{% block content %}
+<div class="login-hero my-4 rounded-4 shadow-sm">
+    <div class="row align-items-center g-0">
+        <!-- Left: intro text over plant background -->
+        <div class="col-lg-6 d-none d-lg-block">
+            <div class="login-hero-overlay rounded-start-4 h-100 d-flex flex-column justify-content-center p-4 p-xl-5">
+                <h2 class="text-white fw-bold mb-3">
+                    Welcome to PlantCare AI
+                </h2>
+                <p class="text-light mb-4 login-tagline">
+                    Upload leaf images, visualize what the model is focusing on with
+                    Grad‑CAM, and get actionable guidelines to protect your crops.
+                </p>
+                <ul class="text-light small mb-0">
+                    <li>Hybrid ViT + Swin Transformer model</li>
+                    <li>Visual explanations for every prediction</li>
+                    <li>Per‑disease next steps &amp; precautions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right: login card -->
+        <div class="col-lg-6">
+            <div class="login-card-wrapper p-4 p-md-5">
+                <div class="card login-card border-0 shadow-lg">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="login-icon mb-2">
+                                🌱
+                            </div>
+                            <h3 class="card-title mb-1">Sign in</h3>
+                            <p class="text-muted mb-0">
+                                Access your plant disease detection dashboard
+                            </p>
+                        </div>
+
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control"
+                                       placeholder="Enter username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" name="password" class="form-control"
+                                       placeholder="Enter password" required>
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-success" type="submit">Login</button>
+                            </div>
+                        </form>
+
+                        <p class="text-center text-muted mt-3 small mb-0">
+                            Demo credentials:
+                            <code>dev / 4280</code><br>
+                            (Change them in <code>app.py</code> for real use.)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

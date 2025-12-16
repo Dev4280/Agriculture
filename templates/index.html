@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Upload Leaf Image · PlantCare AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-3">Plant Disease Detection</h3>
+                <p class="text-muted">
+                    Upload a clear image of a plant leaf. The model will analyze the leaf
+                    and predict the most likely disease class.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Leaf Image</label>
+                        <input class="form-control" type="file" name="file"
+                               accept="image/*" required>
+                        <div class="form-text">
+                            Supported formats: jpg, png, bmp, tif, webp
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-success btn-lg" type="submit">
+                            Analyze Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 small">
+            <strong>Note:</strong> This tool is for research / demonstration purposes.
+            For critical decisions always consult an agronomist or plant pathology expert.
+        </div>
+    </div>
+</div>
+{% endblock %}

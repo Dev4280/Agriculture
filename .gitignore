@@ -1,0 +1,23 @@
+# Ignore datasets
+Combined_Crop_Dataset/
+Dataset_Splits_symlink/
+download_workspace/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+
+# Models
+*.h5
+*.pth
+*.pt
+*.keras
+
+# Videos
+*.mp4
+*.avi
+*.mov
+
+# System files
+.DS_Store
+Thumbs.db
